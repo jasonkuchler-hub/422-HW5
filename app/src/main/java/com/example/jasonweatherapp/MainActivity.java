@@ -98,7 +98,15 @@ public class MainActivity extends AppCompatActivity {
         int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK); // 1 = Sunday, 7 = Saturday
         return WEEKDAY_NAMES[dayOfWeek - 1];
     }
-
+    private String emojiForTemp(double tempF) {
+        if (tempF < 50) {
+            return "❄️";
+        } else if (tempF < 70) {
+            return "⛅";
+        } else {
+            return "☀️";
+        }
+    }
     private void displayForecast(List<DayForecast> forecasts) {
         int[] nameIds = {
                 R.id.day1_name, R.id.day2_name, R.id.day3_name, R.id.day4_name,
@@ -114,7 +122,7 @@ public class MainActivity extends AppCompatActivity {
             TextView tempView = findViewById(tempIds[i]);
             if (i < forecasts.size()) {
                 DayForecast forecast = forecasts.get(i);
-                nameView.setText(forecast.getDayName());
+                nameView.setText(emojiForTemp(forecast.getAverageTemp()) + " " + forecast.getDayName());
                 tempView.setText(String.format("%.1f°F", forecast.getAverageTemp()));
             } else {
                 nameView.setText("");
