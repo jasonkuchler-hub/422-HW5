@@ -14,11 +14,16 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
+
+    private static final String[] WEEKDAY_NAMES = {
+            "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,8 +33,8 @@ public class MainActivity extends AppCompatActivity {
         new Thread(() -> {
             try {
                 String rawJson = fetchRawJson();
-                List<String> dailyAverages = computeDailyAverages(rawJson);
-                runOnUiThread(() -> displayForecast(dailyAverages));
+                List<DayForecast> forecasts = computeDailyForecasts(rawJson);
+                runOnUiThread(() -> displayForecast(forecasts));
             } catch (Exception e) {
                 Log.e("Weather", "Failed to fetch/parse data", e);
             }
@@ -51,16 +56,12 @@ public class MainActivity extends AppCompatActivity {
         return result.toString();
     }
 
-    private List<String> computeDailyAverages(String rawJson) throws Exception {
+    private List<DayForecast> computeDailyForecasts(String rawJson) throws Exception {
         JSONObject root = new JSONObject(rawJson);
         JSONObject hourly = root.getJSONObject("hourly");
         JSONArray times = hourly.getJSONArray("time");
         JSONArray temps = hourly.getJSONArray("temperature_2m");
 
-        // Group every hourly reading by its date (the first 10 characters
-        // of an ISO-8601 timestamp like "2026-11-30T14:00" is "2026-11-30").
-        // LinkedHashMap preserves the order days are first encountered,
-        // so the result comes out in chronological order automatically.
         Map<String, List<Double>> dayToTemps = new LinkedHashMap<>();
         for (int i = 0; i < times.length(); i++) {
             String date = times.getString(i).substring(0, 10);
@@ -68,9 +69,9 @@ public class MainActivity extends AppCompatActivity {
             dayToTemps.computeIfAbsent(date, k -> new ArrayList<>()).add(temp);
         }
 
-        List<String> result = new ArrayList<>();
+        List<DayForecast> result = new ArrayList<>();
         for (Map.Entry<String, List<Double>> entry : dayToTemps.entrySet()) {
-            if (result.size() >= 7) break; // only need the upcoming week
+            if (result.size() >= 7) break;
 
             String date = entry.getKey();
             List<Double> readings = entry.getValue();
@@ -81,23 +82,43 @@ public class MainActivity extends AppCompatActivity {
             }
             double average = sum / readings.size();
 
-            result.add(date + ": " + String.format("%.1f", average) + "°F");
+            result.add(new DayForecast(weekdayNameFor(date), average));
         }
         return result;
     }
 
-    private void displayForecast(List<String> dailyAverages) {
-        int[] textViewIds = {
-                R.id.day1, R.id.day2, R.id.day3, R.id.day4,
-                R.id.day5, R.id.day6, R.id.day7
+    private String weekdayNameFor(String isoDate) {
+        String[] parts = isoDate.split("-");
+        int year = Integer.parseInt(parts[0]);
+        int month = Integer.parseInt(parts[1]);
+        int day = Integer.parseInt(parts[2]);
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(year, month - 1, day); // Calendar months are 0-indexed
+        int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK); // 1 = Sunday, 7 = Saturday
+        return WEEKDAY_NAMES[dayOfWeek - 1];
+    }
+
+    private void displayForecast(List<DayForecast> forecasts) {
+        int[] nameIds = {
+                R.id.day1_name, R.id.day2_name, R.id.day3_name, R.id.day4_name,
+                R.id.day5_name, R.id.day6_name, R.id.day7_name
+        };
+        int[] tempIds = {
+                R.id.day1_temp, R.id.day2_temp, R.id.day3_temp, R.id.day4_temp,
+                R.id.day5_temp, R.id.day6_temp, R.id.day7_temp
         };
 
-        for (int i = 0; i < textViewIds.length; i++) {
-            TextView textView = findViewById(textViewIds[i]);
-            if (i < dailyAverages.size()) {
-                textView.setText(dailyAverages.get(i));
+        for (int i = 0; i < nameIds.length; i++) {
+            TextView nameView = findViewById(nameIds[i]);
+            TextView tempView = findViewById(tempIds[i]);
+            if (i < forecasts.size()) {
+                DayForecast forecast = forecasts.get(i);
+                nameView.setText(forecast.getDayName());
+                tempView.setText(String.format("%.1f°F", forecast.getAverageTemp()));
             } else {
-                textView.setText(""); // no data for this slot
+                nameView.setText("");
+                tempView.setText("");
             }
         }
     }
