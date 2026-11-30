@@ -22,175 +22,259 @@
         android:id="@+id/row1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:background="@drawable/day_card_background"
         android:padding="16dp"
         android:layout_marginBottom="10dp">
-        <TextView
-            android:id="@+id/day1_name"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#333333" />
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/day1_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#333333" />
+            <TextView
+                android:id="@+id/day1_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2" />
+        </LinearLayout>
         <TextView
-            android:id="@+id/day1_temp"
-            android:layout_width="wrap_content"
+            android:id="@+id/day1_details"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#1976D2" />
+            android:textSize="14sp"
+            android:textColor="#777777"
+            android:paddingTop="4dp" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/row2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:background="@drawable/day_card_background"
         android:padding="16dp"
         android:layout_marginBottom="10dp">
-        <TextView
-            android:id="@+id/day2_name"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#333333" />
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/day2_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#333333" />
+            <TextView
+                android:id="@+id/day2_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2" />
+        </LinearLayout>
         <TextView
-            android:id="@+id/day2_temp"
-            android:layout_width="wrap_content"
+            android:id="@+id/day2_details"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#1976D2" />
+            android:textSize="14sp"
+            android:textColor="#777777"
+            android:paddingTop="4dp" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/row3"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:background="@drawable/day_card_background"
         android:padding="16dp"
         android:layout_marginBottom="10dp">
-        <TextView
-            android:id="@+id/day3_name"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#333333" />
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/day3_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#333333" />
+            <TextView
+                android:id="@+id/day3_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2" />
+        </LinearLayout>
         <TextView
-            android:id="@+id/day3_temp"
-            android:layout_width="wrap_content"
+            android:id="@+id/day3_details"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#1976D2" />
+            android:textSize="14sp"
+            android:textColor="#777777"
+            android:paddingTop="4dp" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/row4"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:background="@drawable/day_card_background"
         android:padding="16dp"
         android:layout_marginBottom="10dp">
-        <TextView
-            android:id="@+id/day4_name"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#333333" />
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/day4_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#333333" />
+            <TextView
+                android:id="@+id/day4_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2" />
+        </LinearLayout>
         <TextView
-            android:id="@+id/day4_temp"
-            android:layout_width="wrap_content"
+            android:id="@+id/day4_details"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#1976D2" />
+            android:textSize="14sp"
+            android:textColor="#777777"
+            android:paddingTop="4dp" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/row5"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:background="@drawable/day_card_background"
         android:padding="16dp"
         android:layout_marginBottom="10dp">
-        <TextView
-            android:id="@+id/day5_name"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#333333" />
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/day5_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#333333" />
+            <TextView
+                android:id="@+id/day5_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2" />
+        </LinearLayout>
         <TextView
-            android:id="@+id/day5_temp"
-            android:layout_width="wrap_content"
+            android:id="@+id/day5_details"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#1976D2" />
+            android:textSize="14sp"
+            android:textColor="#777777"
+            android:paddingTop="4dp" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/row6"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:background="@drawable/day_card_background"
         android:padding="16dp"
         android:layout_marginBottom="10dp">
-        <TextView
-            android:id="@+id/day6_name"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#333333" />
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/day6_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#333333" />
+            <TextView
+                android:id="@+id/day6_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2" />
+        </LinearLayout>
         <TextView
-            android:id="@+id/day6_temp"
-            android:layout_width="wrap_content"
+            android:id="@+id/day6_details"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#1976D2" />
+            android:textSize="14sp"
+            android:textColor="#777777"
+            android:paddingTop="4dp" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/row7"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:background="@drawable/day_card_background"
         android:padding="16dp"
         android:layout_marginBottom="10dp">
-        <TextView
-            android:id="@+id/day7_name"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#333333" />
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/day7_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#333333" />
+            <TextView
+                android:id="@+id/day7_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2" />
+        </LinearLayout>
         <TextView
-            android:id="@+id/day7_temp"
-            android:layout_width="wrap_content"
+            android:id="@+id/day7_details"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#1976D2" />
+            android:textSize="14sp"
+            android:textColor="#777777"
+            android:paddingTop="4dp" />
     </LinearLayout>
 
 </LinearLayout>

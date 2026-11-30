@@ -42,7 +42,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private String fetchRawJson() throws Exception {
-        URL url = new URL("https://api.open-meteo.com/v1/forecast?latitude=30.28&longitude=-97.76&hourly=temperature_2m&temperature_unit=fahrenheit");
+        URL url = new URL("https://api.open-meteo.com/v1/forecast?latitude=30.28&longitude=-97.76&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph");
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         connection.setRequestMethod("GET");
 
@@ -61,30 +61,39 @@ public class MainActivity extends AppCompatActivity {
         JSONObject hourly = root.getJSONObject("hourly");
         JSONArray times = hourly.getJSONArray("time");
         JSONArray temps = hourly.getJSONArray("temperature_2m");
+        JSONArray humidity = hourly.getJSONArray("relative_humidity_2m");
+        JSONArray wind = hourly.getJSONArray("wind_speed_10m");
 
         Map<String, List<Double>> dayToTemps = new LinkedHashMap<>();
+        Map<String, List<Double>> dayToHumidity = new LinkedHashMap<>();
+        Map<String, List<Double>> dayToWind = new LinkedHashMap<>();
+
         for (int i = 0; i < times.length(); i++) {
             String date = times.getString(i).substring(0, 10);
-            double temp = temps.getDouble(i);
-            dayToTemps.computeIfAbsent(date, k -> new ArrayList<>()).add(temp);
+            dayToTemps.computeIfAbsent(date, k -> new ArrayList<>()).add(temps.getDouble(i));
+            dayToHumidity.computeIfAbsent(date, k -> new ArrayList<>()).add(humidity.getDouble(i));
+            dayToWind.computeIfAbsent(date, k -> new ArrayList<>()).add(wind.getDouble(i));
         }
 
         List<DayForecast> result = new ArrayList<>();
-        for (Map.Entry<String, List<Double>> entry : dayToTemps.entrySet()) {
+        for (String date : dayToTemps.keySet()) {
             if (result.size() >= 7) break;
 
-            String date = entry.getKey();
-            List<Double> readings = entry.getValue();
+            double avgTemp = average(dayToTemps.get(date));
+            double avgHumidity = average(dayToHumidity.get(date));
+            double avgWind = average(dayToWind.get(date));
 
-            double sum = 0;
-            for (double t : readings) {
-                sum += t;
-            }
-            double average = sum / readings.size();
-
-            result.add(new DayForecast(weekdayNameFor(date), average));
+            result.add(new DayForecast(weekdayNameFor(date), avgTemp, avgHumidity, avgWind));
         }
         return result;
+    }
+
+    private double average(List<Double> values) {
+        double sum = 0;
+        for (double v : values) {
+            sum += v;
+        }
+        return sum / values.size();
     }
 
     private String weekdayNameFor(String isoDate) {
@@ -116,17 +125,25 @@ public class MainActivity extends AppCompatActivity {
                 R.id.day1_temp, R.id.day2_temp, R.id.day3_temp, R.id.day4_temp,
                 R.id.day5_temp, R.id.day6_temp, R.id.day7_temp
         };
+        int[] detailIds = {
+                R.id.day1_details, R.id.day2_details, R.id.day3_details, R.id.day4_details,
+                R.id.day5_details, R.id.day6_details, R.id.day7_details
+        };
 
         for (int i = 0; i < nameIds.length; i++) {
             TextView nameView = findViewById(nameIds[i]);
             TextView tempView = findViewById(tempIds[i]);
+            TextView detailsView = findViewById(detailIds[i]);
             if (i < forecasts.size()) {
                 DayForecast forecast = forecasts.get(i);
                 nameView.setText(emojiForTemp(forecast.getAverageTemp()) + " " + forecast.getDayName());
                 tempView.setText(String.format("%.1f°F", forecast.getAverageTemp()));
+                detailsView.setText(String.format("Humidity: %.0f%%  ·  Wind: %.0f mph",
+                        forecast.getAverageHumidity(), forecast.getAverageWind()));
             } else {
                 nameView.setText("");
                 tempView.setText("");
+                detailsView.setText("");
             }
         }
     }
